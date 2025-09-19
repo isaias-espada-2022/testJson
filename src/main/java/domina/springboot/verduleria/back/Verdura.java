@@ -63,6 +63,18 @@ public class Verdura {
 	public String toString() {
 		return String.format("Verdura [id=%s, nombre=%s, precio=%s, troceable=%s]", id, nombre, precio, troceable);
 	}
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Verdura verdura = (Verdura) o;
+        return id == verdura.id && troceable == verdura.troceable && Objects.equals(nombre, verdura.nombre) && Objects.equals(precio, verdura.precio);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, nombre, precio, troceable);
+    }
 }
 
 // Pista de no usar récord: https://discourse.hibernate.org/t/hibernate-6-and-java-records-unable-so-persist/7761
